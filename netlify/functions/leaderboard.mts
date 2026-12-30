@@ -15,7 +15,16 @@ type ScoreRow = {
   track: string;
   at: string;
   userSub?: string;
+  player?: string;
 };
+
+const MODES = ["bee", "hive", "scramble", "missing", "pick", "speed", "daily"];
+const TRACKS = ["starter", "builder", "challenger", "elite", "open"];
+const MAX_SCORE = 2500;
+
+// Other players never see account or player numbers.
+const publicRows = (rows: ScoreRow[]) =>
+  rows.map(({ name, score, at }) => ({ name, score, at }));
 
 async function readBoard(prefix: string): Promise<ScoreRow[]> {
   const store = leaderboardStore();
@@ -45,7 +54,7 @@ export default async (req: Request, _context: Context) => {
 
   if (req.method === "GET") {
     const rows = await readBoard(boardKey);
-    return json(req, { track, mode, scores: rows });
+    return json(req, { track, mode, scores: publicRows(rows) });
   }
 
   if (req.method === "POST") {
@@ -56,16 +65,22 @@ export default async (req: Request, _context: Context) => {
       return json(req, { error: "Invalid JSON body." }, 400);
     }
 
-    const score = Math.max(0, Math.min(100000, Number(body.score) || 0));
-    if (score < 1) return json(req, { error: "Score too low." }, 400);
+    const score = Math.floor(Number(body.score) || 0);
+    if (score < 1 || score > MAX_SCORE) {
+      return json(req, { error: "This score is not valid." }, 400);
+    }
 
     const user = await getAuthUser(req);
     const name = safeName(
-      body.name || user?.name || user?.email || "Guest",
+      body.name || "Guest",
       "Guest"
     );
     const rowTrack = String(body.track || track || "all").slice(0, 24);
     const rowMode = String(body.mode || mode || "bee").slice(0, 16);
+    if (!MODES.includes(rowMode) || !TRACKS.includes(rowTrack)) {
+      return json(req, { error: "Unknown game or track." }, 400);
+    }
+    const player = String(body.player || "").replace(/[^a-z0-9]/gi, "").slice(0, 40);
     const key = `${rowMode}:${rowTrack}`;
 
     const rows = await readBoard(key);
@@ -77,10 +92,15 @@ export default async (req: Request, _context: Context) => {
       track: rowTrack,
       at: new Date().toISOString(),
       userSub: user?.sub,
+      player: player || undefined,
     };
-    rows.push(row);
-    const saved = await writeBoard(key, rows);
-    return json(req, { ok: true, scores: saved, submitted: row });
+    // One place per player: keep only that player's best score.
+    const mine = (r: ScoreRow) =>
+      Boolean((row.userSub && r.userSub === row.userSub) || (row.player && r.player === row.player));
+    const previous = rows.filter(mine).sort((a, b) => b.score - a.score)[0];
+    const keep = previous && previous.score >= score ? { ...previous, name } : row;
+    const saved = await writeBoard(key, [...rows.filter((r) => !mine(r)), keep]);
+    return json(req, { ok: true, scores: publicRows(saved) });
   }
 
   return json(req, { error: "Method not allowed" }, 405);

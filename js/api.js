@@ -17,7 +17,7 @@
       return {
         ok: false,
         status: 0,
-        data: { error: "Network error. Are you on Netlify Dev / a live deploy?" },
+        data: { error: "The connection failed. Please try again." },
         err,
       };
     }
@@ -41,10 +41,10 @@
     );
   }
 
-  async function submitScore({ name, score, track, mode }) {
+  async function submitScore({ name, score, track, mode, player }) {
     return request("/api/leaderboard", {
       method: "POST",
-      body: JSON.stringify({ name, score, track, mode }),
+      body: JSON.stringify({ name, score, track, mode, player }),
     });
   }
 

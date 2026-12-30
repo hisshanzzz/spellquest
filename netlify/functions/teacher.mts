@@ -16,7 +16,7 @@ export default async (req: Request, _context: Context) => {
       req,
       {
         error:
-          "Teacher PIN required. Set TEACHER_PIN in Netlify env and send X-Teacher-Pin header.",
+          "The teacher PIN is missing or wrong.",
       },
       401
     );
@@ -29,7 +29,7 @@ export default async (req: Request, _context: Context) => {
     const board = leaderboardStore();
     const { blobs } = await board.list({ prefix: "board:" });
     const boards: Record<string, unknown> = {};
-    for (const b of blobs.slice(0, 20)) {
+    for (const b of blobs.slice(0, 60)) {
       boards[b.key] = await board.get(b.key, { type: "json" });
     }
     return json(req, {

@@ -119,8 +119,12 @@ export function teacherAuthorized(req: Request): boolean {
 
 export function safeName(input: unknown, fallback = "Player"): string {
   const raw = String(input || "")
-    .replace(/[^\w\s.\-']/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}\s.\-'_]/gu, "")
     .trim()
     .slice(0, 32);
+  // Keep obvious bad language off the public scoreboard.
+  const plain = raw.toLowerCase().replace(/[^a-z]/g, "");
+  const blocked = ["fuck", "shit", "bitch", "cunt", "nigg", "faggot", "whore", "slut", "porn", "rapist", "pussy", "hitler"];
+  if (blocked.some((w) => plain.includes(w))) return fallback;
   return raw || fallback;
 }

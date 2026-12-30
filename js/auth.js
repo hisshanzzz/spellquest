@@ -130,13 +130,12 @@
     if (!state.configured) {
       el.innerHTML = `
         <span class="auth-pill">Guest mode</span>
-        <a class="ghost-btn" href="setup.html#asgardeo">Enable Asgardeo login</a>
       `;
       return;
     }
     if (state.signedIn && state.user) {
       el.innerHTML = `
-        <span class="auth-pill">Signed in · ${escapeHtml(state.user.name)}</span>
+        <span class="auth-pill">Hello, ${escapeHtml(state.user.name)}</span>
         <button type="button" class="ghost-btn" id="btn-signout">Sign out</button>
       `;
       const btn = document.getElementById("btn-signout");
@@ -144,10 +143,8 @@
       return;
     }
     el.innerHTML = `
-      <button type="button" class="primary-btn auth-login-btn" id="btn-signin">Sign in with Asgardeo</button>
-      <span class="auth-hint">New? Use <strong>Register</strong> on the next screen
-        <a href="setup.html#self-registration">(enable self-registration)</a>
-        or ask your teacher to create your account.</span>
+      <button type="button" class="primary-btn auth-login-btn" id="btn-signin">Sign in</button>
+      <span class="auth-hint">You can play without an account. Sign in to save your progress on every device.</span>
     `;
     const btn = document.getElementById("btn-signin");
     if (btn) btn.addEventListener("click", () => signIn());

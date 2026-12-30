@@ -39,6 +39,10 @@ export default async (req: Request, _context: Context) => {
       return json(req, { error: "Invalid JSON body." }, 400);
     }
 
+    if (JSON.stringify(body).length > 200000) {
+      return json(req, { error: "Too much data." }, 413);
+    }
+
     const existing =
       ((await store.get(key, { type: "json" })) as Record<string, unknown>) ||
       {};
@@ -52,6 +56,9 @@ export default async (req: Request, _context: Context) => {
         Number(body.hiveBest) || 0,
         Number(existing.hiveBest) || 0
       ),
+      best: body.best || existing.best || {},
+      missed: body.missed || existing.missed || {},
+      daily: body.daily || existing.daily || {},
       displayName: body.displayName || existing.displayName || user.name || "",
       track: body.track || existing.track || null,
       updatedAt: new Date().toISOString(),

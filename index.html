@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SpellQuest by English Pro Hub</title>
-  <meta name="description" content="SpellQuest by English Pro Hub: a free spelling bee and letter hive game for students from Grade 1 to A/L and beyond." />
+  <meta name="description" content="SpellQuest by English Pro Hub: a free spelling game with 6,000 words, 100 stages and 8 games, for students from Grade 1 to A/L and beyond." />
   <meta property="og:title" content="SpellQuest by English Pro Hub" />
-  <meta property="og:description" content="Free spelling bee and letter hive game for Grades 1 to 13 and students." />
-  <meta property="og:image" content="assets/spellquest-hero.png" />
+  <meta property="og:description" content="A free spelling game for Grades 1 to 13 and adults: 6,000 words, 100 stages and 8 games." />
+  <meta property="og:image" content="https://spellquest-englishprohub.netlify.app/assets/spellquest-hero.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -46,11 +46,11 @@
           <div class="hero-veil"></div>
         </div>
         <div class="hero-copy">
-          <p class="eyebrow">Free spelling arena for every stage</p>
+          <p class="eyebrow">Free spelling games for every grade</p>
           <h1>SpellQuest</h1>
           <p class="byline">by English Pro Hub</p>
           <p class="lede">
-            Train like a contestant with Classic Bee, Letter Hive and six levels.
+            Practise 6,000 words in eight games and climb 100 stages.
           </p>
           <div class="cta-row">
             <button type="button" class="primary-btn" id="btn-start">Start playing</button>
@@ -60,10 +60,10 @@
       </div>
 
       <div class="stat-strip" aria-label="Game stats">
-        <div><span>500</span> words</div>
-        <div><span>6</span> tiers</div>
-        <div><span>30</span> stages</div>
-        <div><span>2</span> modes</div>
+        <div><span>6,000</span> words</div>
+        <div><span>20</span> levels</div>
+        <div><span>100</span> stages</div>
+        <div><span>8</span> games</div>
       </div>
 
       <aside class="founder-band">
@@ -72,17 +72,17 @@
         </div>
         <img src="assets/hisshan-avatar.jpg" alt="Mohamed Hisshan, founder of English Pro Hub" class="founder-photo" width="120" height="120" />
         <div class="founder-band-copy">
-          <p class="founder-label">Founded by</p>
+          <p class="founder-label">Founder of English Pro Hub</p>
           <h2>Mohamed Hisshan</h2>
-          <p>English Coach · Debater · Exam Invigilator, British Council · Toastmaster · Founder, English Pro Hub</p>
+          <p>English Coach · Debater · Exam Invigilator, British Council · Toastmaster</p>
         </div>
         <img src="assets/english-pro-hub-logo.png" alt="English Pro Hub" class="founder-brand-logo" width="64" height="64" />
       </aside>
 
       <div class="hub-cta-band">
         <div>
-          <h3>Want coaching, not just a game?</h3>
-          <p>Join English Pro Hub for speech, oratory, and English Day contest prep. Affordable or free.</p>
+          <h3>Would you like coaching too?</h3>
+          <p>Join English Pro Hub to prepare for speech, oratory and English Day competitions. Classes are affordable or free.</p>
         </div>
         <div class="cta-row">
           <a class="primary-btn" id="hub-whatsapp" href="https://wa.me/94774932692" target="_blank" rel="noopener">WhatsApp English Pro Hub</a>
@@ -96,17 +96,32 @@
       <div class="panel">
         <div class="panel-head">
           <div>
-            <h2>Scoreboard</h2>
-            <p class="panel-sub">Top bee scores (cloud board on Netlify deploy).</p>
+            <h2>Scores</h2>
+            <p class="panel-sub">Your best scores and the top players in each game.</p>
           </div>
           <div class="cta-row">
             <button type="button" class="secondary-btn" id="btn-leaderboard-refresh">Refresh</button>
             <button type="button" class="ghost-btn" id="btn-leaderboard-back">Back</button>
           </div>
         </div>
-        <ol class="leaderboard-list" id="leaderboard-list">
-          <li>Open Scores after a stage clear.</li>
-        </ol>
+        <div class="score-filters">
+          <label>Game <select id="score-mode"></select></label>
+          <label>Track <select id="score-track"></select></label>
+          <label>Your name on the scoreboard
+            <input id="score-name" maxlength="20" placeholder="Choose a nickname" autocomplete="off" />
+          </label>
+        </div>
+        <p class="panel-sub" id="score-name-note" role="status">Everyone can see the scoreboard, so use a nickname and not your full name.</p>
+        <div class="score-columns">
+          <div>
+            <h3>My best scores</h3>
+            <ul class="leaderboard-list" id="my-best-list"></ul>
+          </div>
+          <div>
+            <h3>Top players</h3>
+            <ol class="leaderboard-list" id="leaderboard-list"></ol>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -115,12 +130,13 @@
       <div class="panel narrow">
         <h2>How SpellQuest works</h2>
         <ol class="how-list">
-          <li>Pick your track: Grade 1 to 5, 6 to 9, 10 to 11, 12 to 13, or Students.</li>
-          <li>Choose <strong>Classic Bee</strong> (hear &amp; spell) or <strong>Letter Hive</strong> (build words from 7 letters).</li>
-          <li>Climb 6 tiers × 5 stages. Earn streaks, use limited hints, and unlock the next stage.</li>
-          <li>Browser voice reads each bee word, so turn up your volume.</li>
+          <li>Choose your track: Grades 1 to 5, 6 to 9, 10 to 11, 12 to 13, or Students and adults.</li>
+          <li>Choose one of eight games. Four of them have a map with 20 levels and 100 stages.</li>
+          <li>Clear a stage to open the next one. Later stages have harder words, fewer lives and fewer hints.</li>
+          <li>Turn up your volume, because the game reads the words aloud.</li>
+          <li>Your best scores and missed words are saved on this device. Sign in to keep them on every device.</li>
         </ol>
-        <button type="button" class="primary-btn" id="btn-how-back">Got it, start</button>
+        <button type="button" class="primary-btn" id="btn-how-back">Start playing</button>
       </div>
     </section>
 
@@ -128,7 +144,7 @@
     <section class="screen hidden" id="screen-track" data-screen="track">
       <div class="panel">
         <h2>Choose your track</h2>
-        <p class="panel-sub">Word difficulty matches your stage. You can switch anytime.</p>
+        <p class="panel-sub">Each track has words for its grades. You can change your track at any time.</p>
         <div class="track-grid" id="track-grid"></div>
       </div>
     </section>
@@ -136,22 +152,15 @@
     <!-- MODE -->
     <section class="screen hidden" id="screen-mode" data-screen="mode">
       <div class="panel">
-        <h2>Choose a mode</h2>
-        <p class="panel-sub" id="mode-track-label"></p>
-        <div class="mode-grid">
-          <button type="button" class="mode-card" id="mode-bee">
-            <img src="assets/spellquest-bee-mode.png" alt="" class="mode-art" width="280" height="280" />
-            <span class="mode-kicker">Voice · lives · hints</span>
-            <strong>Classic Bee</strong>
-            <p>Hear the word, type the spelling, climb 30 stages across 6 tiers.</p>
-          </button>
-          <button type="button" class="mode-card" id="mode-hive">
-            <img src="assets/spellquest-hive-mode.png" alt="" class="mode-art" width="280" height="280" />
-            <span class="mode-kicker">7 letters · find words</span>
-            <strong>Letter Hive</strong>
-            <p>Use the hive letters to spell as many pool words as you can. Center letter required.</p>
-          </button>
+        <div class="panel-head">
+          <div>
+            <h2>Choose a game</h2>
+            <p class="panel-sub" id="mode-track-label"></p>
+          </div>
+          <button type="button" class="secondary-btn" id="btn-mode-back">Change track</button>
         </div>
+        <div class="mode-grid" id="mode-grid"></div>
+        <p class="bee-feedback" id="mode-note" role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -162,7 +171,7 @@
           <div class="map-title-row">
             <img src="assets/spellquest-trophy.png" alt="" class="map-trophy" width="56" height="56" />
             <div>
-              <h2>Classic Bee map</h2>
+              <h2 id="map-title">Classic Bee map</h2>
               <p class="panel-sub" id="map-sub"></p>
             </div>
           </div>
@@ -176,18 +185,20 @@
     <section class="screen hidden" id="screen-bee" data-screen="bee">
       <div class="play-shell">
         <div class="hud">
-          <div class="hud-item"><span>Tier</span><strong id="hud-tier">1</strong></div>
+          <div class="hud-item"><span>Level</span><strong id="hud-tier">1</strong></div>
           <div class="hud-item"><span>Stage</span><strong id="hud-stage">1</strong></div>
           <div class="hud-item"><span>Word</span><strong id="hud-word">1/8</strong></div>
           <div class="hud-item"><span>Score</span><strong id="hud-score">0</strong></div>
-          <div class="hud-item"><span>Lives</span><strong id="hud-lives">♥♥♥</strong></div>
+          <div class="hud-item"><span id="hud-lives-label">Lives</span><strong id="hud-lives">♥♥♥</strong></div>
           <div class="hud-item"><span>Hints</span><strong id="hud-hints">3</strong></div>
         </div>
 
         <div class="bee-card">
           <p class="bee-prompt" id="bee-prompt">Listen carefully…</p>
           <p class="bee-def" id="bee-def"></p>
+          <p class="bee-clue" id="bee-clue" hidden></p>
           <p class="bee-hint" id="bee-hint" hidden></p>
+          <div id="bee-voice">
           <label class="voice-row" for="voice-select">
             <span>Voice</span>
             <select id="voice-select" aria-label="Choose speaking voice"></select>
@@ -195,12 +206,14 @@
           <div class="bee-actions">
             <button type="button" class="secondary-btn" id="btn-hear" aria-label="Hear the spelling word spoken aloud">Hear word</button>
             <button type="button" class="secondary-btn" id="btn-hear-slow" aria-label="Hear the word spoken very slowly">Hear slowly</button>
-            <button type="button" class="ghost-btn" id="btn-hint">Use hint</button>
           </div>
+          </div>
+          <button type="button" class="ghost-btn" id="btn-hint">Use hint</button>
+          <div class="bee-choices" id="bee-choices" hidden></div>
           <form id="bee-form" autocomplete="off">
             <label class="sr-only" for="bee-input">Type the spelling</label>
-            <input id="bee-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type the spelling…" />
-            <button type="submit" class="primary-btn">Submit</button>
+            <input id="bee-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Type the word" />
+            <button type="submit" class="primary-btn">Check</button>
           </form>
           <p class="bee-feedback" id="bee-feedback" role="status" aria-live="polite"></p>
         </div>
@@ -242,6 +255,12 @@
         <p class="eyebrow" id="result-eyebrow">Stage clear</p>
         <h2 id="result-title">Well spelled!</h2>
         <p id="result-body"></p>
+        <p class="result-best" id="result-best"></p>
+        <div class="result-missed" id="result-missed" hidden>
+          <h3>Words you missed</h3>
+          <ul id="result-missed-list"></ul>
+          <button type="button" class="ghost-btn" id="btn-practise">Practise these words</button>
+        </div>
         <div class="cta-row">
           <button type="button" class="primary-btn" id="result-primary">Continue</button>
           <button type="button" class="secondary-btn" id="result-secondary">Map</button>
@@ -259,7 +278,6 @@
       <a href="about.html">About</a> ·
       <a href="privacy.html">Privacy</a> ·
       <a href="contact.html">Contact</a> ·
-      <a href="setup.html">Setup</a> ·
       <a href="teacher.html">Teacher</a>
     </p>
   </footer>

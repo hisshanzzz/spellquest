@@ -20,15 +20,15 @@
   </header>
   <main class="panel" style="max-width:760px;margin:1.5rem auto;">
     <h2>Teacher tools</h2>
-    <p class="panel-sub">Needs Netlify deploy + <code>TEACHER_PIN</code> env var. See <a href="setup.html">Setup</a>.</p>
+    <p class="panel-sub">This page is for teachers only. Enter your PIN to see the scores.</p>
 
     <label class="voice-row">PIN
       <input id="pin" type="password" placeholder="Teacher PIN" style="flex:1;padding:0.7rem;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--ink);" />
     </label>
     <div class="cta-row">
-      <button type="button" class="primary-btn" id="btn-load">Load boards</button>
+      <button type="button" class="primary-btn" id="btn-load">Show scores</button>
     </div>
-    <pre id="out" class="teacher-out">Boards will appear here…</pre>
+    <pre id="out" class="teacher-out">Scores will appear here.</pre>
 
     <h3>Create classroom code</h3>
     <label class="voice-row">Code <input id="code" placeholder="HUB2026" /></label>
