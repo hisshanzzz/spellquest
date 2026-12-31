@@ -1015,16 +1015,6 @@ main {
 /* More games, best scores and review */
 [hidden] { display: none !important; }
 .mode-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.mode-tile {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  border-radius: 18px;
-  background: linear-gradient(145deg, var(--teal-deep), #0a2a26);
-  border: 1px solid var(--line);
-  color: var(--gold-soft);
-  font: 800 2.2rem var(--font-display);
-}
 .mode-card .mode-best { color: var(--gold-soft); font-weight: 600; min-height: 1.4em; }
 .stage-btn small { display: block; font-size: 0.68rem; font-weight: 600; opacity: 0.85; }
 .bee-clue {
@@ -1060,7 +1050,6 @@ main {
   .mode-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
   .mode-card { padding: 0.7rem; }
   .mode-card .mode-art { height: 90px; }
-  .mode-tile { font-size: 1.4rem; }
 }
 @media (max-width: 520px) {
   .topbar { flex-wrap: wrap; gap: 0.7rem; }

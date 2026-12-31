@@ -64,12 +64,12 @@
   const MODES = [
     { id: "bee", title: "Classic Bee", kicker: "Listen and spell", art: "assets/spellquest-bee-mode.png", stages: true, blurb: "Hear the word, then type it." },
     { id: "hive", title: "Letter Hive", kicker: "Seven letters", art: "assets/spellquest-hive-mode.png", blurb: "Make words from the letters in the hive." },
-    { id: "scramble", title: "Word Scramble", kicker: "Mixed letters", tile: "T A C", stages: true, blurb: "Put the letters back in the right order." },
-    { id: "missing", title: "Missing Letters", kicker: "Fill the gaps", tile: "C _ T", stages: true, blurb: "Some letters are gone. Type the whole word." },
-    { id: "pick", title: "Spot the Spelling", kicker: "Four choices", tile: "A B C D", stages: true, blurb: "Choose the only correct spelling." },
-    { id: "speed", title: "Speed Round", kicker: "Sixty seconds", tile: "60s", blurb: "Spell as many words as you can before time runs out." },
-    { id: "daily", title: "Daily Challenge", kicker: "New every day", tile: "10", blurb: "The same ten words for every player. One scored try a day." },
-    { id: "mistakes", title: "My Mistakes", kicker: "Practice", tile: "A+", blurb: "Practise the words you missed until you get them right." },
+    { id: "scramble", title: "Word Scramble", kicker: "Mixed letters", art: "assets/spellquest-scramble-mode.jpg", stages: true, blurb: "Put the letters back in the right order." },
+    { id: "missing", title: "Missing Letters", kicker: "Fill the gaps", art: "assets/spellquest-missing-mode.jpg", stages: true, blurb: "Some letters are gone. Type the whole word." },
+    { id: "pick", title: "Spot the Spelling", kicker: "Four choices", art: "assets/spellquest-spot-mode.jpg", stages: true, blurb: "Choose the only correct spelling." },
+    { id: "speed", title: "Speed Round", kicker: "Sixty seconds", art: "assets/spellquest-speed-mode.jpg", blurb: "Spell as many words as you can before time runs out." },
+    { id: "daily", title: "Daily Challenge", kicker: "New every day", art: "assets/spellquest-daily-mode.jpg", blurb: "The same ten words for every player. One scored try a day." },
+    { id: "mistakes", title: "My Mistakes", kicker: "Practice", art: "assets/spellquest-mistakes-mode.jpg", blurb: "Practise the words you missed until you get them right." },
   ];
 
   const STAGES_PER_TIER = 5;
@@ -570,9 +570,7 @@
       btn.type = "button";
       btn.className = "mode-card";
       btn.id = `mode-${mode.id}`;
-      const art = mode.art
-        ? `<img src="${mode.art}" alt="" class="mode-art" width="280" height="280" />`
-        : `<span class="mode-art mode-tile" aria-hidden="true">${mode.tile}</span>`;
+      const art = `<img src="${mode.art}" alt="" class="mode-art" width="512" height="512" />`;
       const best = Number(state.progress.best[`${state.track}|${mode.id}`]) || 0;
       const saved = (state.progress.missed[state.track] || []).length;
       const daily = state.progress.daily[state.track];
